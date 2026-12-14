@@ -1,0 +1,5 @@
+import Link from "next/link";
+
+export default function CorporatePage() {
+  return <main className="inner-page"><header className="inner-header"><Link className="brand" href="/"><span className="brand-mark">M</span><span>MOTIFSA<small>MOBİLYA</small></span></Link><nav><Link href="/">Ana sayfa</Link><Link href="/#koleksiyon">Koleksiyonlar</Link><Link href="/#iletisim">İletişim</Link></nav></header><section className="inner-hero"><p className="eyebrow">MOTIFSA MOBİLYA</p><h1>Hakkımızda</h1><p>Motifsa, Aksaray Organize Sanayi Bölgesi’ndeki 6.000 m² kapalı alana sahip entegre üretim tesisinde kanepe, yatak, baza ve oturma grupları üretmektedir. Yaklaşık 30 yıllık sektör deneyimini tasarım, üretim ve müşteri memnuniyeti odağında bir araya getirir.</p><p>Üretimden sevkiyata kadar kalite, dürüstlük, müşteri memnuniyeti ve yenilikçilik temel çalışma ilkelerimizdir.</p><Link className="button dark" href="/#iletisim">İletişime geç ↗</Link></section><footer className="inner-footer"><Link href="/">Motifsa ana sayfa</Link><a href="tel:+903822662266">0 382 266 22 66</a></footer></main>;
+}
