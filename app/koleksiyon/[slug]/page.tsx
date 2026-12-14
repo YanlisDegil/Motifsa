@@ -21,7 +21,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
       <section className="inner-products"><div className="inner-grid">{items.map((product, index) => (
         <Link className="inner-product" href={"/urun/" + product.slug} key={product.slug}>
           <div className="inner-product-image"><span>{String(index + 1).padStart(2,"0")}</span><b>MOTIFSA</b><small>ÜRÜN GÖRSELİ</small></div>
-          <div className="inner-product-meta"><div><h2>{product.name}</h2><p>{product.category}</p></div><span>İncele ↗</span></div>
+          <div className="inner-product-meta"><div><h2>{product.name}</h2><p>{product.category} · {product.color}</p></div><span>İncele ↗</span></div>
         </Link>
       ))}</div></section>
       <footer className="inner-footer"><p>Ürün detayları ve bayilik bilgisi için</p><a href="https://wa.me/903822662266">WhatsApp ile iletişim ↗</a><Link href="/">Motifsa ana sayfa</Link></footer>
