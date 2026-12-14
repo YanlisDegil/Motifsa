@@ -2,12 +2,11 @@
 
 import { useMemo, useState } from "react";
 
-const source = "https://www.motifsa.com.tr";
 
 const categories = [
-  { name: "Koltuk Takımları", count: "Modern yaşamın merkezinde", image: source + "/uploads/urunkategori/large/Motifsa_Koltuk_30x42_compressed_13_kopya.jpg", href: "/koleksiyon/koltuk-takimlari" },
-  { name: "Köşe Takımları", count: "Birlikte geçirilen anlara", image: source + "/uploads/urunkategori/large/Motifsa_Koltuk_30x42_compressed_29_kopya.jpg", href: "/koleksiyon/kose-takimlari" },
-  { name: "Kanepeler", count: "Konforun yalın yorumu", image: source + "/uploads/urunkategori/large/MOTIFSA_KOLTUK_MODELLERI_166.jpg", href: "/koleksiyon/kanepeler" },
+  { name: "Koltuk Takımları", count: "Modern yaşamın merkezinde", image: "", href: "/koleksiyon/koltuk-takimlari" },
+  { name: "Köşe Takımları", count: "Birlikte geçirilen anlara", image: "", href: "/koleksiyon/kose-takimlari" },
+  { name: "Kanepeler", count: "Konforun yalın yorumu", image: "", href: "/koleksiyon/kanepeler" },
 ];
 const products = [
   { name: "Gloria", slug: "gloria", type: "Koltuk Takımı" }, { name: "Madrid", slug: "madrid", type: "Koltuk Takımı" },
@@ -64,7 +63,7 @@ export default function Home() {
         <div className="section-head"><div><p className="eyebrow">YAŞAM ALANINIZA GÖRE</p><h2>Koleksiyonlar</h2></div><p>Her ihtiyaca, her eve ve her ana<br/>uyum sağlayan tasarımlar.</p></div>
         <div className="category-grid">
           {categories.map((c, i) => <a className={"category-card cat-" + i} href={c.href} target="_blank" rel="noreferrer" key={c.name}>
-            <div className="category-photo" style={{backgroundImage: "url('" + c.image + "')"}}><span className="category-number">0{i+1}</span><span className="circle-arrow">↗</span></div>
+            <div className="category-photo" style={c.image ? { backgroundImage: "url(" + c.image + ")" } : undefined}><span className="category-number">0{i+1}</span><span className="circle-arrow">↗</span></div>
             <div className="category-meta"><div><h3>{c.name}</h3><p>{c.count}</p></div><span>Keşfet →</span></div>
           </a>)}
         </div>
