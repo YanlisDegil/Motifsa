@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 
+const source = "https://www.motifsa.com.tr";
 
 const categories = [
   { name: "Koltuk Takımları", count: "Modern yaşamın merkezinde", image: source + "/uploads/urunkategori/large/Motifsa_Koltuk_30x42_compressed_13_kopya.jpg", href: "/koleksiyon/koltuk-takimlari" },
@@ -77,7 +78,7 @@ export default function Home() {
           <div className="product-info"><div><h3>{p.name}</h3><p>{p.type}</p></div><span>İncele ↗</span></div>
         </a>)}</div>
         <p className="product-footnote">Model fotoğrafları ve ürün detayları için katalog sayfasını inceleyebilirsiniz.</p>
-        <a className="button outline" href="/koleksiyon/koltuk-takimlari">E-kataloğu görüntüle <span>↗</span></a>
+        <a className="button outline" href="/koleksiyon/koltuk-takimlari">Tüm modelleri görüntüle <span>↗</span></a>
       </section>
 
       <section className="craft" id="uretim"><div className="craft-image"></div><div className="craft-copy"><p className="eyebrow">TASARIMDAN ÜRETİME</p><h2>Ustalığın izinde,<br/><em>geleceğe dönük.</em></h2><p>Aksaray Organize Sanayi Bölgesi’ndeki 6.000 m² kapalı alana sahip entegre tesisimizde; kanepe, yatak, baza ve oturma gruplarını deneyimli ekibimizle üretiyoruz.</p><div className="craft-stat"><b>6.000 m²</b><span>kapalı üretim alanı</span></div><a className="button light" href="/kurumsal">Üretim yaklaşımımız <span>↗</span></a></div></section>
