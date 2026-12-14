@@ -1,21 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { categories as catalogCategories, products as catalogProducts } from "./data/products";
 
 
-const categories = [
-  { name: "Koltuk Takımları", count: "Modern yaşamın merkezinde", image: "", href: "/koleksiyon/koltuk-takimlari" },
-  { name: "Köşe Takımları", count: "Birlikte geçirilen anlara", image: "", href: "/koleksiyon/kose-takimlari" },
-  { name: "Kanepeler", count: "Konforun yalın yorumu", image: "", href: "/koleksiyon/kanepeler" },
-];
-const products = [
-  { name: "Gloria", slug: "gloria", type: "Koltuk Takımı" }, { name: "Madrid", slug: "madrid", type: "Koltuk Takımı" },
-  { name: "Bugatti", slug: "bugatti", type: "Koltuk Takımı" }, { name: "Nora", slug: "nora", type: "Koltuk Takımı" },
-  { name: "Venüs", slug: "venus", type: "Koltuk Takımı" }, { name: "Diva", slug: "diva", type: "Koltuk Takımı" },
-  { name: "Majestic", slug: "majestic-kose", type: "Köşe Takımı" }, { name: "Efes", slug: "efes-kose", type: "Köşe Takımı" },
-  { name: "Bengü", slug: "bengu-kose", type: "Köşe Takımı" }, { name: "Okyanus", slug: "okyanus-kose", type: "Köşe Takımı" },
-  { name: "Beren", slug: "beren-kanepe", type: "Kanepe" }, { name: "Cemre", slug: "cemre-kanepe", type: "Kanepe" },
-];
+const categories = catalogCategories.map(category => ({ name: category.name, count: category.count + " ürün / varyasyon", image: "", href: "/koleksiyon/" + category.slug }));
+const products = catalogProducts.slice(0, 12).map(product => ({ name: product.name, slug: product.slug, type: product.category, color: product.color }));
 const phone = "tel:+903822662266";
 const whatsapp = "https://wa.me/903822662266";
 
@@ -34,7 +24,7 @@ export default function Home() {
         <Mark />
         <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menüyü aç veya kapat">{menuOpen ? "✕" : "☰"}</button>
         <nav className={menuOpen ? "nav open" : "nav"} onClick={() => setMenuOpen(false)}>
-          <a href="#koleksiyon">Koleksiyon</a><a href="#hikayemiz">Hikâyemiz</a><a href="#uretim">Üretim</a><a href="#iletisim">İletişim</a>
+          <a href="#koleksiyon">Koleksiyon</a><a href="/kurumsal">Kurumsal</a><a href="/katalog">Katalog</a><a href="/iletisim">İletişim</a>
           <a className="nav-cta" href={whatsapp} target="_blank" rel="noreferrer">Bize ulaşın <span>↗</span></a>
         </nav>
       </header>
@@ -62,7 +52,7 @@ export default function Home() {
       <section className="collections section" id="koleksiyon">
         <div className="section-head"><div><p className="eyebrow">YAŞAM ALANINIZA GÖRE</p><h2>Koleksiyonlar</h2></div><p>Her ihtiyaca, her eve ve her ana<br/>uyum sağlayan tasarımlar.</p></div>
         <div className="category-grid">
-          {categories.map((c, i) => <a className={"category-card cat-" + i} href={c.href} target="_blank" rel="noreferrer" key={c.name}>
+          {categories.map((c, i) => <a className={"category-card cat-" + i} href={c.href} key={c.name}>
             <div className="category-photo" style={c.image ? { backgroundImage: "url(" + c.image + ")" } : undefined}><span className="category-number">0{i+1}</span><span className="circle-arrow">↗</span></div>
             <div className="category-meta"><div><h3>{c.name}</h3><p>{c.count}</p></div><span>Keşfet →</span></div>
           </a>)}
@@ -71,20 +61,20 @@ export default function Home() {
 
       <section className="products section">
         <div className="section-head"><div><p className="eyebrow">MOTIFSA SEÇKİSİ</p><h2>Öne çıkan modeller</h2></div><a className="text-link" href="/koleksiyon/koltuk-takimlari">Tüm ürünleri gör ↗</a></div>
-        <div className="filters">{["Tümü", "Koltuk Takımı", "Köşe Takımı", "Kanepe"].map(f => <button key={f} onClick={() => setFilter(f)} className={filter === f ? "active" : ""}>{f}</button>)}</div>
+        <div className="filters">{["Tümü", "Koltuk Takımları", "Köşe Takımları", "Yatak Setleri"].map(f => <button key={f} onClick={() => setFilter(f)} className={filter === f ? "active" : ""}>{f}</button>)}</div>
         <div className="product-grid">{filtered.map((p, i) => <a className="product-card" key={p.name} href={"/urun/" + p.slug}>
           <div className="product-art product-art-placeholder"><span className="product-index">{String(i+1).padStart(2,"0")}</span><span className="product-plus">↗</span><b>MOTIFSA</b><small>ÜRÜN FOTOĞRAFI</small></div>
-          <div className="product-info"><div><h3>{p.name}</h3><p>{p.type}</p></div><span>İncele ↗</span></div>
+          <div className="product-info"><div><h3>{p.name}</h3><p>{p.type} · {p.color}</p></div><span>İncele ↗</span></div>
         </a>)}</div>
-        <p className="product-footnote">Model fotoğrafları ve ürün detayları için katalog sayfasını inceleyebilirsiniz.</p>
-        <a className="button outline" href="/koleksiyon/koltuk-takimlari">Tüm modelleri görüntüle <span>↗</span></a>
+        <p className="product-footnote">Katalogdaki model ve renk seçeneklerini ürün detay sayfalarında inceleyin.</p>
+        <a className="button outline" href="/katalog">Tüm modelleri görüntüle <span>↗</span></a>
       </section>
 
       <section className="craft" id="uretim"><div className="craft-image"></div><div className="craft-copy"><p className="eyebrow">TASARIMDAN ÜRETİME</p><h2>Ustalığın izinde,<br/><em>geleceğe dönük.</em></h2><p>Aksaray Organize Sanayi Bölgesi’ndeki 6.000 m² kapalı alana sahip entegre tesisimizde; kanepe, yatak, baza ve oturma gruplarını deneyimli ekibimizle üretiyoruz.</p><div className="craft-stat"><b>6.000 m²</b><span>kapalı üretim alanı</span></div><a className="button light" href="/kurumsal">Üretim yaklaşımımız <span>↗</span></a></div></section>
 
       <section className="contact section" id="iletisim"><div><p className="eyebrow">BİZİMLE İLETİŞİME GEÇİN</p><h2>Yeni yaşam alanınız<br/><em>burada başlıyor.</em></h2></div><div className="contact-side"><p>Ürünlerimiz, bayilik ve iş birlikleri hakkında bilgi almak için bize ulaşın.</p><a className="button dark" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp’tan yazın <span>↗</span></a><a className="contact-phone" href={phone}>0 382 266 22 66</a><a href="mailto:info@motifsa.com.tr">info@motifsa.com.tr</a></div></section>
 
-      <footer className="footer"><div className="footer-top"><Mark/><p>Yaşam alanınıza değer katan<br/>tasarımlar.</p><a href="#top" className="back-top">Yukarı çık ↑</a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Motifsa Mobilya. Tüm hakları saklıdır.</span><span>Adana Karayolu üzeri 17. Km, OSB, Aksaray / Türkiye</span><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram ↗</a></div></footer>
+      <footer className="footer"><div className="footer-top"><Mark/><p>Yaşam alanınıza değer katan<br/>tasarımlar.</p><a href="#top" className="back-top">Yukarı çık ↑</a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Motifsa Mobilya. Tüm hakları saklıdır.</span><span>Adana Karayolu üzeri 17. Km, OSB, Aksaray / Türkiye</span><a href="https://www.instagram.com/motifsa.mobilya/" target="_blank" rel="noreferrer">Instagram ↗</a></div></footer>
       <a className="mobile-whatsapp" href={whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp ile iletişim">✆</a>
     </main>
   );
