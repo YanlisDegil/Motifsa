@@ -5,7 +5,7 @@ import { categories as catalogCategories, products as catalogProducts } from "./
 
 
 const categories = catalogCategories.map(category => ({ name: category.name, count: category.count + " ürün / varyasyon", image: "", href: "/koleksiyon/" + category.slug }));
-const products = catalogProducts.slice(0, 12).map(product => ({ name: product.name, slug: product.slug, type: product.category, color: product.color }));
+const products = catalogProducts.filter((product, index, all) => all.findIndex(item => item.name === product.name && item.category === product.category) === index).slice(0, 12).map(product => ({ name: product.name, slug: product.slug, type: product.category, color: product.color }));
 const phone = "tel:+903822662266";
 const whatsapp = "https://wa.me/903822662266";
 
