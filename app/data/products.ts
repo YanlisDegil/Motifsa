@@ -14,9 +14,9 @@ export const categories = [
   { name: "Kanepeler", slug: "kanepeler", description: "Motifsa kanepe koleksiyonu." },
 ] as const;
 
-const sofaNames = ["Gloria","Bugatti","Asus","Madrid","Nora","Venüs","Efes","Side","Diva","Kapodakya","Okyanus","Almira","Melisa","Oskar","Lifos","Zambak","Defne","Bengü","Armoni","Manavgat","Şehrazat","Siesta","Beren","Cemre","Ebru","Yaprak","Nova","Meriş"];
+const sofaNames = ["Gloria","Bugatti","Asus","Madrid","Nora","Venüs","Efes","Side","Diva","Kapodakya","Okyanus","Almira","Melisa","Oskar","Lifos","Zambak","Defne","Bengü","Armano","Manavgat","Şehrazat","Siesta","Beren","Cemre","Ebru","Yaprak","Nova","Meriş"];
 const cornerNames = ["Majestic","Efes","Bengü","Kapodakya","Oskar","Okyanus"];
-const couchNames = ["Beren","Cemre","Defne","Nova","Okyanus","Diva","Armoni","Manavgat","Yaprak","Melisa","Almira","Lifos","Siesta","Ebru","Oskar","Bengü","Zambak","Şehrazat","Meriş"];
+const couchNames = ["Beren","Cemre","Defne","Nova","Okyanus","Diva","Armoni","Manavgat","Yaprak","Melisa","Almira","Lifos","Siesta","Ebru","Oskar","Bengü","Zambak","Şehrazat","Meriç"];
 
 const slugify = (value: string) => value.toLocaleLowerCase("tr-TR")
   .replaceAll("ı","i").replaceAll("ş","s").replaceAll("ğ","g")
