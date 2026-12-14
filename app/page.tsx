@@ -2,19 +2,19 @@
 
 import { useMemo, useState } from "react";
 
-const source = "https://www.motifsa.com.tr";
+
 const categories = [
-  { name: "Koltuk Takımları", count: "Modern yaşamın merkezinde", image: source + "/uploads/urunkategori/large/Motifsa_Koltuk_30x42_compressed_13_kopya.jpg", href: source + "/kategori-detay-Koltuk-Takimlari" },
-  { name: "Köşe Takımları", count: "Birlikte geçirilen anlara", image: source + "/uploads/urunkategori/large/Motifsa_Koltuk_30x42_compressed_29_kopya.jpg", href: source + "/kategori-detay-Kose-Takimlari" },
-  { name: "Kanepeler", count: "Konforun yalın yorumu", image: source + "/uploads/urunkategori/large/MOTIFSA_KOLTUK_MODELLERI_166.jpg", href: source + "/kategori-detay-Kanepeler" },
+  { name: "Koltuk Takımları", count: "Modern yaşamın merkezinde", image: source + "/uploads/urunkategori/large/Motifsa_Koltuk_30x42_compressed_13_kopya.jpg", href: "/koleksiyon/koltuk-takimlari" },
+  { name: "Köşe Takımları", count: "Birlikte geçirilen anlara", image: source + "/uploads/urunkategori/large/Motifsa_Koltuk_30x42_compressed_29_kopya.jpg", href: "/koleksiyon/kose-takimlari" },
+  { name: "Kanepeler", count: "Konforun yalın yorumu", image: source + "/uploads/urunkategori/large/MOTIFSA_KOLTUK_MODELLERI_166.jpg", href: "/koleksiyon/kanepeler" },
 ];
 const products = [
-  { name: "Gloria", type: "Koltuk Takımı" }, { name: "Madrid", type: "Koltuk Takımı" },
-  { name: "Bugatti", type: "Koltuk Takımı" }, { name: "Nora", type: "Koltuk Takımı" },
-  { name: "Venüs", type: "Koltuk Takımı" }, { name: "Diva", type: "Koltuk Takımı" },
-  { name: "Majestic", type: "Köşe Takımı" }, { name: "Efes", type: "Köşe Takımı" },
-  { name: "Bengü", type: "Köşe Takımı" }, { name: "Okyanus", type: "Köşe Takımı" },
-  { name: "Beren", type: "Kanepe" }, { name: "Cemre", type: "Kanepe" },
+  { name: "Gloria", slug: "gloria", type: "Koltuk Takımı" }, { name: "Madrid", slug: "madrid", type: "Koltuk Takımı" },
+  { name: "Bugatti", slug: "bugatti", type: "Koltuk Takımı" }, { name: "Nora", slug: "nora", type: "Koltuk Takımı" },
+  { name: "Venüs", slug: "venus", type: "Koltuk Takımı" }, { name: "Diva", slug: "diva", type: "Koltuk Takımı" },
+  { name: "Majestic", slug: "majestic-kose", type: "Köşe Takımı" }, { name: "Efes", slug: "efes-kose", type: "Köşe Takımı" },
+  { name: "Bengü", slug: "bengu-kose", type: "Köşe Takımı" }, { name: "Okyanus", slug: "okyanus-kose", type: "Köşe Takımı" },
+  { name: "Beren", slug: "beren-kanepe", type: "Kanepe" }, { name: "Cemre", slug: "cemre-kanepe", type: "Kanepe" },
 ];
 const phone = "tel:+903822662266";
 const whatsapp = "https://wa.me/903822662266";
@@ -56,7 +56,7 @@ export default function Home() {
 
       <section className="intro section" id="hikayemiz">
         <p className="eyebrow">BİZİM HİKÂYEMİZ</p>
-        <div><h2>İyi tasarım,<br/><em>iyi hissettirir.</em></h2><p>Motifsa, mobilyayı yalnızca bir eşya değil; yaşamın paylaşıldığı, dinlenildiği ve hatıraların biriktiği alanların parçası olarak görür. Aksaray’daki üretim tesisimizde deneyimi, işçiliği ve çağdaş tasarımı bir araya getiriyoruz.</p><a className="text-link" href={source + "/sayfalar-Hakkimizda"} target="_blank" rel="noreferrer">Hikâyemizin devamı <span>↗</span></a></div>
+        <div><h2>İyi tasarım,<br/><em>iyi hissettirir.</em></h2><p>Motifsa, mobilyayı yalnızca bir eşya değil; yaşamın paylaşıldığı, dinlenildiği ve hatıraların biriktiği alanların parçası olarak görür. Aksaray’daki üretim tesisimizde deneyimi, işçiliği ve çağdaş tasarımı bir araya getiriyoruz.</p><a className="text-link" href="/kurumsal">Hikâyemizin devamı <span>↗</span></a></div>
       </section>
 
       <section className="collections section" id="koleksiyon">
@@ -70,17 +70,17 @@ export default function Home() {
       </section>
 
       <section className="products section">
-        <div className="section-head"><div><p className="eyebrow">MOTIFSA SEÇKİSİ</p><h2>Öne çıkan modeller</h2></div><a className="text-link" href={source + "/kategori-detay-Koltuk-Takimlari"} target="_blank" rel="noreferrer">Tüm ürünleri gör ↗</a></div>
+        <div className="section-head"><div><p className="eyebrow">MOTIFSA SEÇKİSİ</p><h2>Öne çıkan modeller</h2></div><a className="text-link" href="/koleksiyon/koltuk-takimlari">Tüm ürünleri gör ↗</a></div>
         <div className="filters">{["Tümü", "Koltuk Takımı", "Köşe Takımı", "Kanepe"].map(f => <button key={f} onClick={() => setFilter(f)} className={filter === f ? "active" : ""}>{f}</button>)}</div>
-        <div className="product-grid">{filtered.map((p, i) => <a className="product-card" key={p.name} href={p.type === "Köşe Takımı" ? source + "/kategori-detay-Kose-Takimlari" : p.type === "Kanepe" ? source + "/kategori-detay-Kanepeler" : source + "/kategori-detay-Koltuk-Takimlari"} target="_blank" rel="noreferrer">
-          <div className={"product-art art-" + (i % 4)}><span className="product-index">{String(i+1).padStart(2,"0")}</span><span className="product-plus">↗</span><div className="art-sofa"><i/><b/><span/></div></div>
+        <div className="product-grid">{filtered.map((p, i) => <a className="product-card" key={p.name} href={"/urun/" + p.slug}>
+          <div className="product-art product-art-placeholder"><span className="product-index">{String(i+1).padStart(2,"0")}</span><span className="product-plus">↗</span><b>MOTIFSA</b><small>ÜRÜN FOTOĞRAFI</small></div>
           <div className="product-info"><div><h3>{p.name}</h3><p>{p.type}</p></div><span>İncele ↗</span></div>
         </a>)}</div>
         <p className="product-footnote">Model fotoğrafları ve ürün detayları için katalog sayfasını inceleyebilirsiniz.</p>
-        <a className="button outline" href={source + "/katalog.pdf"} target="_blank" rel="noreferrer">E-kataloğu görüntüle <span>↗</span></a>
+        <a className="button outline" href="/koleksiyon/koltuk-takimlari">E-kataloğu görüntüle <span>↗</span></a>
       </section>
 
-      <section className="craft" id="uretim"><div className="craft-image"></div><div className="craft-copy"><p className="eyebrow">TASARIMDAN ÜRETİME</p><h2>Ustalığın izinde,<br/><em>geleceğe dönük.</em></h2><p>Aksaray Organize Sanayi Bölgesi’ndeki 6.000 m² kapalı alana sahip entegre tesisimizde; kanepe, yatak, baza ve oturma gruplarını deneyimli ekibimizle üretiyoruz.</p><div className="craft-stat"><b>6.000 m²</b><span>kapalı üretim alanı</span></div><a className="button light" href={source + "/sayfalar-Hakkimizda"} target="_blank" rel="noreferrer">Üretim yaklaşımımız <span>↗</span></a></div></section>
+      <section className="craft" id="uretim"><div className="craft-image"></div><div className="craft-copy"><p className="eyebrow">TASARIMDAN ÜRETİME</p><h2>Ustalığın izinde,<br/><em>geleceğe dönük.</em></h2><p>Aksaray Organize Sanayi Bölgesi’ndeki 6.000 m² kapalı alana sahip entegre tesisimizde; kanepe, yatak, baza ve oturma gruplarını deneyimli ekibimizle üretiyoruz.</p><div className="craft-stat"><b>6.000 m²</b><span>kapalı üretim alanı</span></div><a className="button light" href="/kurumsal">Üretim yaklaşımımız <span>↗</span></a></div></section>
 
       <section className="contact section" id="iletisim"><div><p className="eyebrow">BİZİMLE İLETİŞİME GEÇİN</p><h2>Yeni yaşam alanınız<br/><em>burada başlıyor.</em></h2></div><div className="contact-side"><p>Ürünlerimiz, bayilik ve iş birlikleri hakkında bilgi almak için bize ulaşın.</p><a className="button dark" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp’tan yazın <span>↗</span></a><a className="contact-phone" href={phone}>0 382 266 22 66</a><a href="mailto:info@motifsa.com.tr">info@motifsa.com.tr</a></div></section>
 
