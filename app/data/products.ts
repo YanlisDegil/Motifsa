@@ -1,4 +1,4 @@
-export type ProductCategory = "Koltuk Takımları" | "Köşe Takımları" | "Yatak Setleri";
+export type ProductCategory = "Koltuk Takımları" | "Köşe Takımları" | "Kanepeler";
 
 export type Product = {
   name: string;
@@ -12,7 +12,7 @@ export type Product = {
 export const categories = [
   { name: "Koltuk Takımları", slug: "koltuk-takimlari", description: "Modern, chester ve klasik oturma grupları.", count: 50 },
   { name: "Köşe Takımları", slug: "kose-takimlari", description: "L tipi ve modüler köşe koltuk takımları.", count: 6 },
-  { name: "Yatak Setleri", slug: "yatak-setleri", description: "Başlık, baza ve yatak takımları.", count: 20 },
+  { name: "Kanepeler", slug: "kanepeler", description: "Motifsa kanepe koleksiyonu.", count: 19 },
 ] as const;
 
 const sofaVariants: [string,string][] = [
@@ -49,17 +49,26 @@ const cornerVariants: [string,string][] = [
 ["Efes","Saks Mavisi"],["Majestic","Antrasit / Gold Baza"],
 ];
 
-const bedVariants: [string,string][] = [
-["Yakut","Siyah / Gold Çerçeve"],["Serra","Bej / Kapitone Başlık"],
-["Venedik","Siyah / Gold Detay"],["Lina","Antrasit / Oymalı Başlık"],
-["Roma","Antrasit / Gold Çerçeve"],["Alize","Vizon / Tam Kapitone"],
-["Venüs","Krem / Gold Detay"],["Tesla","Krem / Kahve Biye"],
-["Paris","Buz Mavisi / Beyaz"],["Milano","Kahve / Krem"],
-["Porto","Antrasit / Kare Kapitone"],["Barselona","Krem / Kahve Çerçeve"],
-["King","Füme / Geometrik Başlık"],["Royal","Taba / Dikey Dilimli"],
-["Lotus","Antrasit / Kulaklı Başlık"],["Pırlanta","Bej / Petek Desen"],
-["Zümrüt","Zümrüt Yeşili"],["Alyans","Sütlü Kahve"],
-["Marina","Krem / Bej"],["Hayal","Hardal Sarısı (Tek Kişilik)"],
+const sofaBedVariants: [string,string][] = [
+["Beren","Renk bilgisi için iletişime geçin"],
+["Cemre","Renk bilgisi için iletişime geçin"],
+["Defne","Renk bilgisi için iletişime geçin"],
+["Nova","Renk bilgisi için iletişime geçin"],
+["Okyanus","Renk bilgisi için iletişime geçin"],
+["Diva","Renk bilgisi için iletişime geçin"],
+["Armoni","Renk bilgisi için iletişime geçin"],
+["Manavgat","Renk bilgisi için iletişime geçin"],
+["Yaprak","Renk bilgisi için iletişime geçin"],
+["Melisa","Renk bilgisi için iletişime geçin"],
+["Almira","Renk bilgisi için iletişime geçin"],
+["Lifos","Renk bilgisi için iletişime geçin"],
+["Siesta","Renk bilgisi için iletişime geçin"],
+["Ebru","Renk bilgisi için iletişime geçin"],
+["Oskar","Renk bilgisi için iletişime geçin"],
+["Bengü","Renk bilgisi için iletişime geçin"],
+["Zambak","Renk bilgisi için iletişime geçin"],
+["Şehrazat","Renk bilgisi için iletişime geçin"],
+["Meriç","Renk bilgisi için iletişime geçin"],
 ];
 
 const slugify = (value: string) => value.toLocaleLowerCase("tr-TR")
@@ -71,14 +80,14 @@ const makeProducts = (items: [string,string][], category: ProductCategory, suffi
   items.map(([name,color], index) => ({
     name, color, category,
     slug: slugify(name) + "-" + slugify(color) + "-" + suffix + "-" + (index + 1),
-    description: name + " " + (category === "Yatak Setleri" ? "yatak seti" : category === "Köşe Takımları" ? "köşe takımı" : "koltuk takımı") + ". Katalog rengi: " + color + ". Ölçü, kumaş ve sipariş bilgisi için Motifsa satış ekibiyle iletişime geçin.",
+    description: name + " " + (category === "Kanepeler" ? "kanepe" : category === "Köşe Takımları" ? "köşe takımı" : "koltuk takımı") + ". Katalog rengi: " + color + ". Ölçü, kumaş ve sipariş bilgisi için Motifsa satış ekibiyle iletişime geçin.",
     image: null,
   }));
 
 export const products: Product[] = [
   ...makeProducts(sofaVariants, "Koltuk Takımları", "koltuk"),
   ...makeProducts(cornerVariants, "Köşe Takımları", "kose"),
-  ...makeProducts(bedVariants, "Yatak Setleri", "yatak"),
+  ...makeProducts(sofaBedVariants, "Kanepeler", "kanepe"),
 ];
 
 export const getProduct = (slug: string) => products.find(product => product.slug === slug);
