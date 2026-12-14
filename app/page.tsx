@@ -72,7 +72,7 @@ export default function Home() {
       <section className="products section">
         <div className="section-head"><div><p className="eyebrow">MOTIFSA SEÇKİSİ</p><h2>Öne çıkan modeller</h2></div><a className="text-link" href={source + "/kategori-detay-Koltuk-Takimlari"} target="_blank" rel="noreferrer">Tüm ürünleri gör ↗</a></div>
         <div className="filters">{["Tümü", "Koltuk Takımı", "Köşe Takımı", "Kanepe"].map(f => <button key={f} onClick={() => setFilter(f)} className={filter === f ? "active" : ""}>{f}</button>)}</div>
-        <div className="product-grid">{filtered.map((p, i) => <a className="product-card" key={p.name} href={source + "/urun-detay-" + encodeURIComponent(p.name)} target="_blank" rel="noreferrer">
+        <div className="product-grid">{filtered.map((p, i) => <a className="product-card" key={p.name} href={p.type === "Köşe Takımı" ? source + "/kategori-detay-Kose-Takimlari" : p.type === "Kanepe" ? source + "/kategori-detay-Kanepeler" : source + "/kategori-detay-Koltuk-Takimlari"} target="_blank" rel="noreferrer">
           <div className={"product-art art-" + (i % 4)}><span className="product-index">{String(i+1).padStart(2,"0")}</span><span className="product-plus">↗</span><div className="art-sofa"><i/><b/><span/></div></div>
           <div className="product-info"><div><h3>{p.name}</h3><p>{p.type}</p></div><span>İncele ↗</span></div>
         </a>)}</div>
