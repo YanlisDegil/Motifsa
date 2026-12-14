@@ -61,7 +61,7 @@ export default function Home() {
 
       <section className="products section">
         <div className="section-head"><div><p className="eyebrow">MOTIFSA SEÇKİSİ</p><h2>Öne çıkan modeller</h2></div><a className="text-link" href="/koleksiyon/koltuk-takimlari">Tüm ürünleri gör ↗</a></div>
-        <div className="filters">{["Tümü", "Koltuk Takımları", "Köşe Takımları", "Yatak Setleri"].map(f => <button key={f} onClick={() => setFilter(f)} className={filter === f ? "active" : ""}>{f}</button>)}</div>
+        <div className="filters">{["Tümü", "Koltuk Takımları", "Köşe Takımları", "Kanepeler"].map(f => <button key={f} onClick={() => setFilter(f)} className={filter === f ? "active" : ""}>{f}</button>)}</div>
         <div className="product-grid">{filtered.map((p, i) => <a className="product-card" key={p.name} href={"/urun/" + p.slug}>
           <div className="product-art product-art-placeholder"><span className="product-index">{String(i+1).padStart(2,"0")}</span><span className="product-plus">↗</span><b>MOTIFSA</b><small>ÜRÜN FOTOĞRAFI</small></div>
           <div className="product-info"><div><h3>{p.name}</h3><p>{p.type} · {p.color}</p></div><span>İncele ↗</span></div>
