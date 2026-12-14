@@ -10,7 +10,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const product = getProduct(slug);
   if (!product) notFound();
-  const categorySlug = product.category === "Koltuk Takımları" ? "koltuk-takimlari" : product.category === "Köşe Takımları" ? "kose-takimlari" : "yatak-setleri";
+  const categorySlug = product.category === "Koltuk Takımları" ? "koltuk-takimlari" : product.category === "Köşe Takımları" ? "kose-takimlari" : "kanepeler";
   return (
     <main className="inner-page">
       <header className="inner-header">
